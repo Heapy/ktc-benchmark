@@ -1,6 +1,6 @@
 # ktc-benchmark
 
-Multiplatform benchmarks for **Kotlin Toolchain 0.13.0**, using
+Multiplatform benchmarks for **Kotlin Toolchain 0.14.1**, using
 [`kotlinx-benchmark` 0.5.0](https://github.com/Kotlin/kotlinx-benchmark/tree/v0.5.0)
 and **JMH 1.37** on the JVM. No Gradle build or Gradle plugin is involved.
 
@@ -62,7 +62,7 @@ From your consumer project, install the tagged source release with
 [ktc-plugins](https://github.com/Heapy/ktc-plugins):
 
 ```sh
-./ktc-plugins add Heapy/ktc-benchmark --tag v0.2.0
+./ktc-plugins add Heapy/ktc-benchmark --tag v0.3.0
 ```
 
 Then configure the benchmark library and runner modules as shown below. Enable
@@ -192,7 +192,7 @@ limits each child process, including compilation and individual Native runs.
 
 ## How it integrates with Toolchain
 
-Toolchain 0.13's public custom-task artifact API only exposes JVM artifacts.
+Toolchain 0.14.1's public custom-task artifact API only exposes JVM artifacts.
 This plugin therefore builds/runs the selected application through the project's
 own `kotlin` wrapper, with an explicit separate `--build-dir` inside the task's
 output directory. It never invokes `benchmark` recursively. KSP uses Toolchain's
@@ -201,7 +201,7 @@ variant. JVM uses the normal classpath launcher (JVM bytecode optimization is
 unchanged), then JMH compiles its generated harness using the runner's full JDK
 and forks measurement JVMs.
 
-Non-JVM artifact discovery is tied to **Toolchain 0.13.0**. Wasm WASI adapts a
+Non-JVM artifact discovery is tied to **Toolchain 0.14.1**. Wasm WASI adapts a
 copy of the generated launcher to preopen only the report/configuration directory.
 Review these contracts when upgrading Toolchain. Builds for different commands
 have separate outputs and incremental state; downloaded toolchains and dependencies
@@ -227,7 +227,7 @@ samples. Smoke numbers are deliberately not used as a performance baseline.
 
 Upstream references: [benchmark runtime and generator](https://github.com/Kotlin/kotlinx-benchmark/tree/v0.5.0),
 [JMH](https://github.com/openjdk/jmh/tree/1.37),
-[Kotlin Toolchain](https://github.com/JetBrains/kotlin-toolchain/tree/v0.13.0).
+[Kotlin Toolchain](https://github.com/JetBrains/kotlin-toolchain/tree/v0.14.1).
 
 See [verification evidence](docs/verification.md) for locally executed checks and CI-only coverage.
 

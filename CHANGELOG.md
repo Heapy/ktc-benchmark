@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+- Target Kotlin Toolchain 0.14.1 and record the wrapper version in smoke report verification.
+
 ## 0.2.0 — 2026-11-08
 
 - Update KotlinPoet to 2.4.0, KSP API and processor runtime to 2.3.13, and kotlinx.serialization to 1.12.0.
