@@ -30,6 +30,7 @@ for (module in args.toList().ifEmpty { listOf("jvm") }) {
         check(raw.isNotEmpty() && raw.all { group -> group.jsonArray.isNotEmpty() && group.jsonArray.all { it.jsonPrimitive.double.let { score -> score.isFinite() && score >= 0 } } })
     }
     val metadata = Json.parseToJsonElement(directory.resolve("run.json").readText()).jsonObject
+    check(metadata.getValue("toolchain").jsonPrimitive.content == "0.14.1")
     check(metadata.getValue("module").jsonPrimitive.content == module && metadata.getValue("profile").jsonPrimitive.content == "smoke")
     println("$module: ${records.size} parameterized benchmark results verified")
 }
