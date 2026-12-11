@@ -1,9 +1,20 @@
-# Verification — 2026-10-08
+# Verification
+
+## Kotlin Toolchain 0.14.1 and 0.15.0 — 2026-12-11
+
+The same plugin sources passed all 10 unit tests on both toolchains on macOS ARM64.
+The runs used each toolchain's default Kotlin compiler (2.4.20 and 2.5.0,
+respectively) and Node.js 24.21.0. On each version, the report verifier checked six parameterized results and the recorded
+toolchain version for each of JVM, macOS Native, JS, Wasm JS and Wasm WASI.
+The copied-consumer tests also passed, including the JVM parameter overrides
+and removal of stale reports after a JS benchmark failure.
+
+## Kotlin Toolchain 0.13.0 — 2026-10-08
 
 Host: macOS ARM64. Kotlin Toolchain 0.13.0, Kotlin 2.4.20,
 kotlinx-benchmark 0.5.0, JMH 1.37, JDK 25.0.4 and Node.js 24.18.0.
 
-## Executed locally
+### Executed locally
 
 - `./kotlin test -m benchmark`: 6 tests passed.
 - `./kotlin do benchmarkSmoke -m jvm`: 6 parameterized benchmark results.
@@ -24,7 +35,7 @@ kotlinx-benchmark 0.5.0, JMH 1.37, JDK 25.0.4 and Node.js 24.18.0.
 Local build logs are in `build/verification/` (ignored by Git).
 The smoke profile intentionally does not establish a performance baseline.
 
-## CI coverage configured, not executed in this session
+### CI coverage configured, not executed in this session
 
 The workflow defines JVM + host Native runs on Linux x64, macOS ARM64 and
 Windows x64, plus JS, Wasm JS and Wasm WASI on Node.js 24/Linux.

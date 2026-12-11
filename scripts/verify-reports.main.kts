@@ -5,6 +5,9 @@
 import kotlinx.serialization.json.*
 
 val root = __FILE__.canonicalFile.parentFile.parentFile
+val wrapper = root.resolve(if (System.getProperty("os.name").startsWith("Windows")) "kotlin.bat" else "kotlin")
+val expectedToolchain = wrapper.readLines().single { it.removePrefix("set ").startsWith("kotlin_cli_version=") }
+    .substringAfter('=').trim()
 val expected = buildSet {
     for (method in listOf("loop", "sequence")) for (size in listOf("16", "64")) add("sample.CollectionBenchmark.$method" to mapOf("size" to size))
     for (value in listOf("a b", "quote\" dollar$ slash\\")) add("sample.ParameterBenchmark.consume" to mapOf("text" to value))
@@ -30,7 +33,7 @@ for (module in args.toList().ifEmpty { listOf("jvm") }) {
         check(raw.isNotEmpty() && raw.all { group -> group.jsonArray.isNotEmpty() && group.jsonArray.all { it.jsonPrimitive.double.let { score -> score.isFinite() && score >= 0 } } })
     }
     val metadata = Json.parseToJsonElement(directory.resolve("run.json").readText()).jsonObject
-    check(metadata.getValue("toolchain").jsonPrimitive.content == "0.14.1")
+    check(metadata.getValue("toolchain").jsonPrimitive.content == expectedToolchain)
     check(metadata.getValue("module").jsonPrimitive.content == module && metadata.getValue("profile").jsonPrimitive.content == "smoke")
     println("$module: ${records.size} parameterized benchmark results verified")
 }

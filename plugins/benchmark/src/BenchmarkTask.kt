@@ -26,9 +26,7 @@ fun runBenchmark(
     require(moduleName.matches(Regex("[A-Za-z0-9_.-]+"))) { "Unsupported runner module name: $moduleName" }
     val wrapper = projectDir.resolve(if (isWindows()) "kotlin.bat" else "kotlin")
     val versionLine = wrapper.readLines().firstOrNull { it.startsWith(if (isWindows()) "set kotlin_cli_version=" else "kotlin_cli_version=") }
-    check(versionLine?.substringAfter('=')?.trim() == "0.14.1") {
-        "ktc-benchmark currently supports the Kotlin Toolchain 0.14.1 wrapper; review artifact contracts before upgrading"
-    }
+    val toolchainVersion = versionLine?.substringAfter('=')?.trim()
     val cli = toolchain(projectDir)
     val options = listOf("--project-dir", projectDir.toString(), "--build-dir", nested.toString(),
         "-m", moduleName, "--platform", settings.platform)
@@ -54,7 +52,7 @@ fun runBenchmark(
         put("module", moduleName)
         put("platform", settings.platform)
         put("profile", if (smoke) "smoke" else "main")
-        put("toolchain", "0.14.1")
+        put("toolchain", toolchainVersion ?: "unknown")
         put("runtime", "0.5.0")
         put("variant", if (settings.platform == "jvm") "default" else "release")
         put("createdAt", java.time.Instant.now().toString())
@@ -78,7 +76,7 @@ private fun runWeb(build: Path, output: Path, moduleName: String, settings: Benc
     if (settings.platform == "wasmWasi") {
         val original = artifact.readText()
         val marker = "new WASI({"
-        check(original.split(marker).size == 2) { "Unknown Kotlin 0.14.1 WASI launcher format: $artifact" }
+        check(original.split(marker).size == 2) { "Expected a single WASI initializer in the generated launcher: $artifact" }
         val directoryLiteral = JsonPrimitive(output.toString()).toString()
         val patched = artifact.resolveSibling("benchmark-wasi.mjs")
         patched.writeText(original.replace(marker, "$marker preopens: { '/benchmark/': $directoryLiteral },"))
