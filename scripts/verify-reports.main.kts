@@ -6,7 +6,8 @@ import kotlinx.serialization.json.*
 
 val root = __FILE__.canonicalFile.parentFile.parentFile
 val wrapper = root.resolve(if (System.getProperty("os.name").startsWith("Windows")) "kotlin.bat" else "kotlin")
-val expectedToolchain = wrapper.readLines().single { it.removePrefix("set ").startsWith("kotlin_cli_version=") }
+// kotlin.bat declares the bundled version first, then reassigns it when delegating to another wrapper.
+val expectedToolchain = wrapper.readLines().first { it.removePrefix("set ").startsWith("kotlin_cli_version=") }
     .substringAfter('=').trim()
 val expected = buildSet {
     for (method in listOf("loop", "sequence")) for (size in listOf("16", "64")) add("sample.CollectionBenchmark.$method" to mapOf("size" to size))
